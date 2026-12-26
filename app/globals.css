@@ -1,26 +1,73 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Biru Pendidikan (Dominan >70%) */
+  --blue-900: #0b2557;
+  --blue-800: #0e2e6e;
+  --blue-700: #1643a8;
+  --blue-600: #1e5bd6;
+  --blue-500: #3b7bf0;
+  --blue-100: #dbeafe;
+  --blue-50: #eaf2fe;
+
+  /* Oranye Aksen Yayasan / Lembaga */
+  --orange-600: #c2570a;
+  --orange-500: #f97316;
+  --orange-400: #fb923c;
+  --orange-100: #ffedd5;
+
+  /* Netral & Semantik */
+  --bg: #f4f8ff;
+  --surface: #ffffff;
+  --foreground: #0b2557;
+  --gray-600: #5b6b8c;
+  --green-600: #15803d;
+  --red-600: #dc2626;
+
+  /* Alias Token Utama */
+  --primary: #1e5bd6;
+  --primary-dark: #0b2557;
+  --accent: #f97316;
+  --background: #f4f8ff;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-accent: var(--accent);
+
+  --color-brand-blue-900: var(--blue-900);
+  --color-brand-blue-800: var(--blue-800);
+  --color-brand-blue-700: var(--blue-700);
+  --color-brand-blue-600: var(--blue-600);
+  --color-brand-blue-500: var(--blue-500);
+  --color-brand-blue-100: var(--blue-100);
+  --color-brand-blue-50: var(--blue-50);
+
+  --color-brand-orange-600: var(--orange-600);
+  --color-brand-orange-500: var(--orange-500);
+  --color-brand-orange-400: var(--orange-400);
+  --color-brand-orange-100: var(--orange-100);
+
+  --color-muted: var(--gray-600);
+  --color-success: var(--green-600);
+  --color-danger: var(--red-600);
+
+  --font-sans: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-arabic: var(--font-amiri), "Amiri", "Traditional Arabic", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
-  background: var(--background);
+  background-color: #e6eefb;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+.font-arabic {
+  font-family: var(--font-arabic);
+  direction: rtl;
 }
