@@ -35,6 +35,12 @@ export interface KelasOption {
   program: ProgramKelas;
   level_juz: string | null;
   ruang: string | null;
+  guru_id?: string | null;
+}
+
+export interface GuruOption {
+  id: string;
+  nama: string;
 }
 
 export interface SiswaListItem {
@@ -64,6 +70,7 @@ export interface JadwalListItem {
   kelas_nama: string;
   program: ProgramKelas;
   level_juz: string | null;
+  guru_id: string | null;
   guru_nama: string | null;
   jumlah_siswa: number;
 }
