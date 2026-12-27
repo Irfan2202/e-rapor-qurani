@@ -100,45 +100,44 @@ async function BerandaContent() {
 
   const ta = taRes.data;
 
-  const [absensiRes, tahfizCountRes, tahsinCountRes, recentTahfizRes, recentTahsinRes] =
-    ta
-      ? await Promise.all([
-          supabase
-            .from("kehadiran")
-            .select("status")
-            .eq("tahun_ajaran_id", ta.id),
-          supabase
-            .from("setoran_tahfiz")
-            .select("id", { count: "exact", head: true })
-            .eq("tahun_ajaran_id", ta.id),
-          supabase
-            .from("nilai_tahsin")
-            .select("id", { count: "exact", head: true })
-            .eq("tahun_ajaran_id", ta.id),
-          supabase
-            .from("setoran_tahfiz")
-            .select(
-              "id, jenis, ayat_mulai, ayat_akhir, predikat, created_at, siswa:siswa_id(nama), surah:surah_id(nama_latin)"
-            )
-            .eq("tahun_ajaran_id", ta.id)
-            .order("created_at", { ascending: false })
-            .limit(4),
-          supabase
-            .from("nilai_tahsin")
-            .select(
-              "id, ayat_mulai, ayat_akhir, nilai_akhir, predikat, created_at, siswa:siswa_id(nama), surah:surah_id(nama_latin)"
-            )
-            .eq("tahun_ajaran_id", ta.id)
-            .order("created_at", { ascending: false })
-            .limit(4),
-        ])
-      : [
-          { data: [] },
-          { count: 0 },
-          { count: 0 },
-          { data: [] },
-          { data: [] },
-        ];
+  const [
+    absensiRes,
+    tahfizCountRes,
+    tahsinCountRes,
+    recentTahfizRes,
+    recentTahsinRes,
+  ] = ta
+    ? await Promise.all([
+        supabase
+          .from("kehadiran")
+          .select("status")
+          .eq("tahun_ajaran_id", ta.id),
+        supabase
+          .from("setoran_tahfiz")
+          .select("id", { count: "exact", head: true })
+          .eq("tahun_ajaran_id", ta.id),
+        supabase
+          .from("nilai_tahsin")
+          .select("id", { count: "exact", head: true })
+          .eq("tahun_ajaran_id", ta.id),
+        supabase
+          .from("setoran_tahfiz")
+          .select(
+            "id, jenis, ayat_mulai, ayat_akhir, predikat, created_at, siswa:siswa_id(nama), surah:surah_id(nama_latin)",
+          )
+          .eq("tahun_ajaran_id", ta.id)
+          .order("created_at", { ascending: false })
+          .limit(4),
+        supabase
+          .from("nilai_tahsin")
+          .select(
+            "id, ayat_mulai, ayat_akhir, nilai_akhir, predikat, created_at, siswa:siswa_id(nama), surah:surah_id(nama_latin)",
+          )
+          .eq("tahun_ajaran_id", ta.id)
+          .order("created_at", { ascending: false })
+          .limit(4),
+      ])
+    : [{ data: [] }, { count: 0 }, { count: 0 }, { data: [] }, { data: [] }];
 
   const totalSiswaAktif = siswaCountRes.count ?? 0;
   const jadwalHariIni = jadwalTodayRes.count ?? 0;
@@ -212,7 +211,7 @@ async function BerandaContent() {
         <div className="flex items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F97316] px-2.5 py-1 text-[11px] font-bold text-white">
             <BookOpen className="h-3 w-3" />
-            <span>PKBM Imam Malik</span>
+            <span>PKBM Sekolah Tahsin</span>
           </span>
           <span className="rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-medium text-[#DBEAFE]">
             {ta ? `${ta.nama} • ${ta.semester}` : "TA 2026/2027"}

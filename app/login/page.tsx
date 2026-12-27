@@ -40,7 +40,7 @@ export default function LoginPage() {
           error.message.toLowerCase().includes("email not confirmed")
         ) {
           setErrorMessage(
-            "Email belum terkonfirmasi. Silakan hubungi Admin PKBM."
+            "Email belum terkonfirmasi. Silakan hubungi Admin PKBM.",
           );
         } else {
           setErrorMessage(error.message);
@@ -54,7 +54,7 @@ export default function LoginPage() {
       setErrorMessage(
         err instanceof Error
           ? err.message
-          : "Terjadi kendala saat masuk. Silakan coba kembali."
+          : "Terjadi kendala saat masuk. Silakan coba kembali.",
       );
     } finally {
       setIsLoading(false);
@@ -70,7 +70,7 @@ export default function LoginPage() {
             <BookOpen className="h-6 w-6 text-white" strokeWidth={2.2} />
           </div>
           <span className="inline-flex items-center rounded-full bg-[#F97316] px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white shadow-sm">
-            PKBM Imam Malik
+            PKBM Sekolah Tahsin
           </span>
         </div>
 
@@ -79,7 +79,7 @@ export default function LoginPage() {
         </h1>
         <p className="mt-1.5 text-sm leading-relaxed text-[#DBEAFE]">
           Sistem Penilaian FKQ, Tahsin &amp; Tahfidzul Qur&apos;an — PKBM
-          Sekolah Imam Malik Bandung
+          Sekolah Tahsin
         </p>
       </header>
 
@@ -115,7 +115,7 @@ export default function LoginPage() {
                     setEmail(e.target.value);
                     if (errorMessage) setErrorMessage(null);
                   }}
-                  placeholder="nama@imammalik.sch.id"
+                  placeholder="nama@email.com"
                   className="h-12 w-full rounded-xl border border-[#DBEAFE] bg-[#F4F8FF] pl-10 pr-4 text-sm text-[#0B2557] placeholder:text-[#5B6B8C]/70 focus:border-[#1E5BD6] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1E5BD6]/20 disabled:opacity-60"
                 />
               </div>
