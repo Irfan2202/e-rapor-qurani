@@ -15,7 +15,8 @@ interface PageProps {
   params: Promise<{ kelasId: string }>;
 }
 
-async function KehadiranContent({ kelasId }: { kelasId: string }) {
+async function KehadiranContent({ params }: PageProps) {
+  const { kelasId } = await params;
   const supabase = await createClient();
   const today = new Date().toISOString().slice(0, 10);
 
@@ -116,8 +117,7 @@ async function KehadiranContent({ kelasId }: { kelasId: string }) {
   );
 }
 
-export default async function KehadiranPage({ params }: PageProps) {
-  const { kelasId } = await params;
+export default function KehadiranPage({ params }: PageProps) {
   return (
     <Suspense
       fallback={
@@ -126,7 +126,7 @@ export default async function KehadiranPage({ params }: PageProps) {
         </div>
       }
     >
-      <KehadiranContent kelasId={kelasId} />
+      <KehadiranContent params={params} />
     </Suspense>
   );
 }

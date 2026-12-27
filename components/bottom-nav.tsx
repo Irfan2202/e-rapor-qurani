@@ -40,7 +40,7 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Navigasi utama"
-      className="sticky bottom-0 z-40 w-full border-t border-[#DBEAFE] bg-white/95 backdrop-blur-sm"
+      className="no-print sticky bottom-0 z-40 w-full border-t border-[#DBEAFE] bg-white/95 backdrop-blur-sm print:hidden"
     >
       <div className="grid h-[70px] grid-cols-5 items-end px-1 pb-2 pt-1">
         {NAV_ITEMS.map((item) => {

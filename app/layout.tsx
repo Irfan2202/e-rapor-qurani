@@ -37,7 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${plusJakartaSans.variable} ${amiri.variable} antialiased`}
     >
       <body className="min-h-screen bg-[#e6eefb] font-sans text-[#0B2557]">
-        <div className="relative mx-auto flex min-h-screen w-full max-w-[430px] flex-col bg-[#F4F8FF] shadow-sm">
+        <div className="app-shell relative mx-auto flex min-h-screen w-full max-w-[430px] flex-col bg-[#F4F8FF] shadow-sm">
           <main className="flex flex-1 flex-col">{children}</main>
           <Suspense fallback={null}>
             <BottomNav />

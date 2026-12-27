@@ -14,7 +14,8 @@ interface PageProps {
   params: Promise<{ kelasId: string }>;
 }
 
-async function AgendaContent({ kelasId }: { kelasId: string }) {
+async function AgendaContent({ params }: PageProps) {
+  const { kelasId } = await params;
   const supabase = await createClient();
   const today = new Date().toISOString().slice(0, 10);
 
@@ -90,8 +91,7 @@ async function AgendaContent({ kelasId }: { kelasId: string }) {
   );
 }
 
-export default async function AgendaPage({ params }: PageProps) {
-  const { kelasId } = await params;
+export default function AgendaPage({ params }: PageProps) {
   return (
     <Suspense
       fallback={
@@ -100,7 +100,7 @@ export default async function AgendaPage({ params }: PageProps) {
         </div>
       }
     >
-      <AgendaContent kelasId={kelasId} />
+      <AgendaContent params={params} />
     </Suspense>
   );
 }

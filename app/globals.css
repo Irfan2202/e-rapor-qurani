@@ -71,3 +71,30 @@ body {
   font-family: var(--font-arabic);
   direction: rtl;
 }
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0b2557 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .app-shell {
+    max-width: 100% !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    min-height: auto !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
