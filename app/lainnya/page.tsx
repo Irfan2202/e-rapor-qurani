@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ChevronRight, FileText, LogIn, Settings, ShieldCheck } from "lucide-react";
+import { ChevronRight, FileText, Settings, ShieldCheck } from "lucide-react";
+import { LogoutButton } from "@/components/logout-button";
 
 export default function LainnyaPage() {
   return (
@@ -71,25 +72,7 @@ export default function LainnyaPage() {
           </div>
         </section>
 
-        <Link
-          href="/login"
-          className="flex min-h-[56px] items-center justify-between rounded-2xl border border-[#DBEAFE] bg-white px-4 py-3 shadow-sm transition-colors hover:border-[#3B7BF0]"
-        >
-          <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F4F8FF] text-[#0E2E6E]">
-              <LogIn className="h-5 w-5" />
-            </span>
-            <div>
-              <span className="block text-sm font-bold text-[#0B2557]">
-                Halaman Masuk (Login)
-              </span>
-              <span className="block text-[11px] text-[#5B6B8C]">
-                Ganti akun atau keluar dari sesi
-              </span>
-            </div>
-          </div>
-          <ChevronRight className="h-5 w-5 text-[#5B6B8C]" />
-        </Link>
+        <LogoutButton />
       </div>
     </div>
   );
